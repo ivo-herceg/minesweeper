@@ -1,0 +1,104 @@
+/* The look and the colours of the classic Minesweeper. */
+.root {
+    -face: #c0c0c0;
+    -light: white;
+    -shadow: #808080;
+
+    -fx-base: #d8d8d8;
+    -fx-background: -face;
+    -fx-accent: #000080;
+    -fx-default-button: #d8d8d8;
+    -fx-focus-color: #000080;
+    -fx-faint-focus-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.menu-bar {
+    -fx-background-color: #f0f0f0;
+}
+
+/* Header */
+.header {
+    -fx-background-color: -face;
+    -fx-border-color: -shadow -light -light -shadow;
+    -fx-border-width: 2;
+    -fx-border-insets: 10 10 0 10;
+    -fx-padding: 16 16 6 16;
+}
+
+.counter {
+    -fx-background-color: black;
+    -fx-text-fill: red;
+    -fx-font-family: "Consolas", "Menlo", "DejaVu Sans Mono", monospace;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 6 0 6;
+}
+
+.new-game {
+    -fx-background-color: -face;
+    -fx-background-radius: 0;
+    -fx-border-color: -light -shadow -shadow -light;
+    -fx-border-width: 3;
+    -fx-padding: 3;
+}
+
+.new-game:armed {
+    -fx-border-color: -shadow -light -light -shadow;
+}
+
+/* Board */
+.board {
+    -fx-background-color: -face;
+    -fx-padding: 10;
+}
+
+.board-cell {
+    -fx-background-color: -face;
+    -fx-background-radius: 0;
+    -fx-border-color: -light -shadow -shadow -light;
+    -fx-border-width: 3;
+    -fx-padding: 0;
+    -fx-alignment: center;
+    -fx-font-weight: bold;
+}
+
+.board-cell:armed,
+.board-cell:revealed,
+.board-cell:mine,
+.board-cell:wrong-flag,
+.board-cell:detonated {
+    -fx-border-color: -shadow transparent transparent -shadow;
+    -fx-border-width: 1;
+}
+
+.board-cell:detonated {
+    -fx-background-color: red;
+}
+
+.mines-1 { -fx-text-fill: #0000ff; }
+.mines-2 { -fx-text-fill: #008000; }
+.mines-3 { -fx-text-fill: #ff0000; }
+.mines-4 { -fx-text-fill: #000080; }
+.mines-5 { -fx-text-fill: #800000; }
+.mines-6 { -fx-text-fill: #008080; }
+.mines-7 { -fx-text-fill: #000000; }
+.mines-8 { -fx-text-fill: #808080; }
+
+/* Status line */
+.status {
+    -fx-padding: 0 10 10 10;
+    -fx-text-fill: black;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.status:over {
+    -fx-font-weight: bold;
+}
+
+/* The default theme fades disabled fields until they are hard to read */
+.dialog-pane .spinner:disabled,
+.dialog-pane .spinner:disabled .text-field {
+    -fx-opacity: 0.8;
+}

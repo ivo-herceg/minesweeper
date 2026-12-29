@@ -1,0 +1,30 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        # The jar contains the JavaFX libraries of the system it is built on.
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: ./mvnw -B -ntp verify
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minesweeper-${{ matrix.os }}
+          path: FrontEnd/target/minesweeper.jar
